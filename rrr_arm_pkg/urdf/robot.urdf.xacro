@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rrr_arm">
+
+  <!-- Link lengths (meters) -->
+  <xacro:property name="L1" value="0.26666"/>
+  <xacro:property name="L2" value="0.26666"/>
+  <xacro:property name="L3" value="0.26666"/>
+
+  <!-- base -->
+  <link name="base_link">
+    <visual>
+      <geometry><sphere radius="0.03"/></geometry>
+      <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+  </link>
+
+  <!-- link1 -->
+  <link name="link1">
+    <visual>
+      <origin xyz="$(eval ${L1}/2) 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${L1} 0.05 0.05"/>
+      </geometry>
+      <material name="blue"><color rgba="0 0 0.8 1"/></material>
+    </visual>
+  </link>
+
+  <!-- joint1: base yaw -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child  link="link1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis  xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- link2 -->
+  <link name="link2">
+    <visual>
+      <origin xyz="$(eval ${L2}/2) 0 0" rpy="0 0 0"/>
+      <geometry><box size="${L2} 0.05 0.05"/></geometry>
+      <material name="green"><color rgba="0 0.6 0 1"/></material>
+    </visual>
+  </link>
+
+  <!-- joint2: shoulder pitch -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child  link="link2"/>
+    <origin xyz="${L1} 0 0" rpy="0 0 0"/>
+    <axis  xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- link3 -->
+  <link name="link3">
+    <visual>
+      <origin xyz="$(eval ${L3}/2) 0 0" rpy="0 0 0"/>
+      <geometry><box size="${L3} 0.04 0.04"/></geometry>
+      <material name="red"><color rgba="0.8 0 0 1"/></material>
+    </visual>
+  </link>
+
+  <!-- joint3: elbow pitch -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child  link="link3"/>
+    <origin xyz="${L2} 0 0" rpy="0 0 0"/>
+    <axis  xyz="0 1 0"/>
+    <limit lower="-2.6180" upper="2.6180" effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- end-effector -->
+  <link name="ee_link">
+    <visual>
+      <origin xyz="${L3} 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+      <material name="yellow"><color rgba="0.9 0.7 0 1"/></material>
+    </visual>
+  </link>
+
+  <joint name="ee_fixed" type="fixed">
+    <parent link="link3"/>
+    <child  link="ee_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>
